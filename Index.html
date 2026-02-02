@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffe6f0, #ffffff);
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .container { width: 90%; max-width: 400px; z-index: 10; }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h1 { color: #ff4d88; font-size: 1.5rem; }
+        img {
+            width: 100%;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 3px solid #ffe6f0;
+        }
+        .message { color: #555; line-height: 1.5; font-size: 1rem; }
+        .buttons { margin-top: 20px; position: relative; height: 50px; }
+        button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #yesBtn { background: #ff4d88; color: white; }
+        #noBtn { background: #eee; color: #333; position: absolute; left: 60%; }
+        .heart {
+            position: absolute;
+            color: #ff4d88;
+            animation: float 4s linear infinite;
+            font-size: 20px;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        #success { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card" id="mainCard">
+            <h1 id="header">Vinay, will you be my Valentine? ❤️</h1>
+            
+            <img src="https://r.jina.ai/i/05825d19760749038031d1d86e100806" alt="Us">
+
+            <div id="ask">
+                <p class="message">I love you, and let's celebrate our love through this small valentine day till we get old together.</p>
+                <div class="buttons">
+                    <button id="yesBtn" onclick="celebrate()">Yes</button>
+                    <button id="noBtn" onmouseover="moveNo()">No</button>
+                </div>
+            </div>
+
+            <div id="success">
+                <h1 style="font-size: 2rem;">Yay! Forever! 🥰</h1>
+                <p class="message">I love you so much!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function moveNo() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('ask').style.display = 'none';
+            document.getElementById('header').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            setInterval(createHeart, 200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
